@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Attendance Kiosk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f7fa; /* Light blue-gray background */
+            color: #333;
+        }
+        .kiosk-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px; /* Slightly wider for better layout */
+            width: 90%;
+        }
+        h1 {
+            color: #0056b3; /* Darker blue for heading */
+            margin-bottom: 35px;
+            font-size: 2.5em; /* Larger heading */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        input[type="text"] {
+            width: calc(100% - 24px); /* Account for padding and border */
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #cce0ff; /* Lighter blue border */
+            border-radius: 8px;
+            font-size: 1.2em; /* Larger font for input */
+            text-align: center;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus {
+            border-color: #007bff; /* Highlight on focus */
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+            outline: none;
+        }
+        .button-group {
+            display: flex;
+            gap: 20px; /* More space between buttons */
+            justify-content: center;
+        }
+        button {
+            background-color: #28a745; /* Green for Check In */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            flex-grow: 1; /* Buttons fill available space */
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+        button:nth-child(2) { /* Targeting the Check Out button */
+            background-color: #dc3545; /* Red for Check Out */
+        }
+        button:hover {
+            transform: translateY(-2px); /* Slight lift effect */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        button:nth-child(1):hover { background-color: #218838; } /* Darker green on hover */
+        button:nth-child(2):hover { background-color: #c82333; } /* Darker red on hover */
+
+        .message {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: translateY(10px); /* Start slightly below */
+        }
+        .message.show {
+            opacity: 1;
+            transform: translateY(0); /* Move to original position */
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <div class="kiosk-container">
+        <h1>Staff Check-in / Check-out</h1>
+
+        <input type="text" id="staffId" placeholder="Enter Your Staff ID" autocomplete="off">
+
+        <div class="button-group">
+            <button onclick="checkIn()">Check In</button>
+            <button onclick="checkOut()">Check Out</button>
+        </div>
+
+        <div id="checkinoutMessage" class="message"></div>
+    </div>
+
+    <script>
+        // This URL must match your Node.js backend server's address
+        const API_BASE_URL = 'http://localhost:3000/api';
+
+        // Function to display messages to the user
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `message ${type} show`; // Add 'show' class for animation
+            setTimeout(() => {
+                element.className = `message ${type}`; // Remove 'show' after delay to hide/reset
+                // Optional: clear text after transition to ensure it's truly empty
+                setTimeout(() => { element.textContent = ''; }, 500); // Matches CSS transition duration
+            }, 5000); // Message visible for 5 seconds
+        }
+
+        // Function to handle staff check-in
+        async function checkIn() {
+            const staffId = document.getElementById('staffId').value.trim(); // Get and trim staff ID
+            if (!staffId) {
+                showMessage('checkinoutMessage', 'Please enter your Staff ID.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/checkin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ staffId })
+                });
+                const data = await response.json(); // Parse JSON response from backend
+
+                if (response.ok) { // Check if the response status is 2xx (success)
+                    showMessage('checkinoutMessage', data.message, 'success');
+                    document.getElementById('staffId').value = ''; // Clear input on successful action
+                } else {
+                    // Display error message from backend
+                    showMessage('checkinoutMessage', data.message || 'An unknown error occurred during check-in.', 'error');
+                }
+            } catch (error) {
+                // Handle network errors or issues connecting to the backend
+                console.error('Check-in network error:', error);
+                showMessage('checkinoutMessage', 'Failed to connect to the server. Please try again.', 'error');
+            }
+        }
+
+        // Function to handle staff check-out
+        async function checkOut() {
+            const staffId = document.getElementById('staffId').value.trim(); // Get and trim staff ID
+            if (!staffId) {
+                showMessage('checkinoutMessage', 'Please enter your Staff ID.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/checkout`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ staffId })
+                });
+                const data = await response.json(); // Parse JSON response from backend
+
+                if (response.ok) { // Check if the response status is 2xx (success)
+                    showMessage('checkinoutMessage', data.message, 'success');
+                    document.getElementById('staffId').value = ''; // Clear input on successful action
+                } else {
+                    // Display error message from backend
+                    showMessage('checkinoutMessage', data.message || 'An unknown error occurred during check-out.', 'error');
+                }
+            } catch (error) {
+                // Handle network errors or issues connecting to the backend
+                console.error('Check-out network error:', error);
+                showMessage('checkinoutMessage', 'Failed to connect to the server. Please try again.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
