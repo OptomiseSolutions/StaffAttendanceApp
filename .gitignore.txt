@@ -7,6 +7,8 @@ dist/
 
 # Environment variables
 .env
+.env.local
+.env.*.local
 
 # Logs
 *.log
@@ -16,11 +18,19 @@ logs/
 .DS_Store
 Thumbs.db
 
-# node_modules/
-dist/
-.electron-builder/
-.env
+# IDE/editor settings
+.vscode/
+.idea/
 
-# Any other large or temporary files you don't want in Git
-# For example, if you have a folder named 'large-assets' that's not part of the build
+# Installer and binaries
+*.exe
+*.dmg
+*.msi
+
+# Temporary/backup files
+*.bak
+*.tmp
+*.temp
+
+# Uncomment and edit if you have custom large assets
 # large-assets/
