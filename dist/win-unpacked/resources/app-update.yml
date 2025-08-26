@@ -1,0 +1,4 @@
+owner: OptomiseSolutions
+repo: StaffAttendanceApp
+provider: github
+updaterCacheDirName: staff-attendance-app-updater

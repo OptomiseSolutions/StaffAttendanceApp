@@ -1,0 +1,471 @@
+/* app/public/style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #DEDFE1; /* Light Gray from logo background */
+    color: #333;
+}
+
+header {
+    background-color: #2080C0; /* Blue from logo */
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    flex-grow: 1;
+}
+
+header button {
+    background-color: #f44336; /* Keep red for logout/danger */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: #d32f2f;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    background-color: #2080C0; /* Blue from logo */
+    overflow: hidden;
+}
+
+nav ul li {
+    float: left;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    background-color: #1a6496; /* A slightly darker blue for hover */
+}
+
+/* Sub-navigation for Reports Section */
+.sub-nav ul {
+    background-color: #3f90d0; /* A slightly lighter blue for sub-nav */
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.sub-nav ul li a:hover {
+    background-color: #2e7bb0;
+}
+
+
+main {
+    padding: 20px;
+}
+
+section {
+    background-color: #FFFFFF; /* White for content sections */
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login-section {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.login-section input[type="text"],
+.login-section input[type="password"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.login-section button[type="submit"] {
+    background-color: #2080C0; /* Blue from logo */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-section button[type="submit"]:hover {
+    background-color: #1a6496; /* Darker blue for hover */
+}
+
+/* Kiosk Specific Styling */
+.kiosk-section {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.kiosk-section input[type="text"] {
+    width: calc(100% - 20px);
+    padding: 15px;
+    font-size: 24px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.kiosk-section button {
+    background-color: #20C090; /* Green from logo */
+    color: white;
+    padding: 15px 30px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.kiosk-section button:hover {
+    background-color: #1a9672; /* Darker green for hover */
+}
+
+#kioskMessage {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+
+/* Dashboard Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #2080C0; /* Blue from logo */
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #ddd;
+}
+
+table button {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+table button.edit-btn,
+table button.edit-staff-btn,
+table button.edit-absence-btn { /* Added for absence table */
+    background-color: #20C090; /* Green from logo */
+    color: white;
+}
+
+table button.edit-btn:hover,
+table button.edit-staff-btn:hover,
+table button.edit-absence-btn:hover { /* Added for absence table */
+    background-color: #1a9672; /* Darker green for hover */
+}
+
+table button.delete-btn,
+table button.delete-staff-btn,
+table button.delete-absence-btn { /* Added for absence table */
+    background-color: #f44336; /* Keep red for delete */
+    color: white;
+}
+
+table button.delete-btn:hover,
+table button.delete-staff-btn:hover,
+table button.delete-absence-btn:hover { /* Added for absence table */
+    background-color: #d32f2f;
+}
+
+/* User Management Styling */
+.user-list ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.user-list li {
+    background-color: #e9e9e9;
+    margin-bottom: 5px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-list .delete-user-btn {
+    background-color: #f44336; /* Keep red for delete */
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.user-list .delete-user-btn:hover {
+    background-color: #d32f2f;
+}
+
+.password-reset-form, .add-user-form, .add-attendance-form, .add-staff-form, .add-absence-form { /* Added .add-absence-form */
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #eee;
+}
+
+.password-reset-form h3, .add-user-form h3, .add-attendance-form h3, .add-staff-form h3, .add-absence-form h3 { /* Added .add-absence-form h3 */
+    margin-top: 0;
+    color: #555;
+}
+
+.password-reset-form select,
+.password-reset-form input,
+.add-user-form input,
+.add-attendance-form input,
+.add-attendance-form select,
+.add-staff-form input,
+.add-absence-form input, /* Added for absence form */
+.add-absence-form select { /* Added for absence form */
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Checkbox specific styling */
+.add-absence-form input[type="checkbox"],
+.modal-content form input[type="checkbox"] {
+    width: auto; /* Override full width for checkbox */
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.add-absence-form label[for="addAbsenceIncludeInHours"],
+.modal-content form label[for="editAbsenceIncludeInHours"] {
+    display: inline-block; /* Keep label next to checkbox */
+    margin-bottom: 10px;
+    font-weight: normal; /* Less bold for checkbox label */
+}
+
+
+.password-reset-form button,
+.add-user-form button,
+.add-attendance-form button,
+.add-staff-form button,
+.add-absence-form button, /* Added .add-absence-form button */
+.report-controls button { /* NEW */
+    background-color: #20C090; /* Green from logo for "add" type buttons */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.password-reset-form button:hover,
+.add-user-form button:hover,
+.add-attendance-form button:hover,
+.add-staff-form button:hover,
+.add-absence-form button:hover, /* Added .add-absence-form button */
+.report-controls button:hover { /* NEW */
+    background-color: #1a9672; /* Darker green for hover */
+}
+
+.attendance-controls {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#exportAttendanceBtn {
+    background-color: #20C090; /* Green from logo */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+#exportAttendanceBtn:hover {
+    background-color: #1a9672; /* Darker green for hover */
+}
+
+/* Modal (Popup) Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-button, .close-staff-modal-button, .close-absence-modal-button { /* Applied to all modals */
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.close-button:hover,
+.close-button:focus,
+.close-staff-modal-button:hover,
+.close-staff-modal-button:focus,
+.close-absence-modal-button:hover,
+.close-absence-modal-button:focus { /* Applied to all modals */
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.modal-content form input[type="text"],
+.modal-content form input[type="datetime-local"],
+.modal-content form input[type="date"], /* Added for absence modal */
+.modal-content form select {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.modal-content form button[type="submit"] {
+    background-color: #20C090; /* Green from logo for modal submit buttons */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.modal-content form button[type="submit"]:hover {
+    background-color: #1a9672; /* Darker green for hover */
+}
+
+/* NEW Styles for Reports Section */
+#reportsView h3 {
+    margin-top: 0;
+    color: #555;
+}
+
+.report-controls {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px; /* Space between elements */
+}
+
+.report-controls label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.report-controls select,
+.report-controls input[type="date"] {
+    flex: 1; /* Allow inputs to grow */
+    min-width: 150px; /* Minimum width for inputs */
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.report-controls button {
+    flex-shrink: 0; /* Prevent button from shrinking */
+    padding: 10px 20px;
+    margin-left: auto; /* Push button to the right */
+}
+
+.report-results {
+    background-color: #e9e9e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+}
+
+.report-results h4 {
+    margin-top: 0;
+    color: #2080C0;
+}
+
+.report-results p {
+    margin: 5px 0;
+}
+
+.report-results strong {
+    color: #1a9672; /* Use a green from your logo for emphasis */
+}

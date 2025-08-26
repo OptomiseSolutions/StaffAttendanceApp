@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Attendance App</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+    <section id="loginSection" class="section">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+            <p id="loginMessage" class="message"></p>
+        </form>
+    </section>
+
+    <section id="dashboardSection" class="section" style="display: none;">
+        <header>
+            <h1>Attendance Dashboard</h1>
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#" id="navAttendance">View Attendance</a></li>
+                <li><a href="#" id="navStaffManagement">Manage Staff</a></li>
+                <li><a href="#" id="navAbsences">Manage Absences</a></li>
+                <li><a href="#" id="navReports">Reports</a></li>
+                <li><a href="#" id="navUserManagement">Manage Users</a></li>
+            </ul>
+        </nav>
+
+        <div id="attendanceSection" class="content-section">
+            <h2>Current Attendance</h2>
+            <select id="attendanceStaffSelect"></select>
+            <button id="checkInBtn">Check In</button>
+            <button id="checkOutBtn">Check Out</button>
+            <p id="attendanceMessage" class="message"></p>
+            <h3>Currently Checked In</h3>
+            <ul id="currentAttendanceList"></ul>
+            <button id="addManualAttendanceBtn">Add Manual Attendance</button>
+            <button id="addAbsenceBtn">Add Absence</button>
+        </div>
+
+        <div id="staffManagementSection" class="content-section" style="display: none;">
+            <h2>Staff Management</h2>
+            <h3>Add New Staff</h3>
+            <form id="addStaffForm">
+                <input type="text" id="staffName" placeholder="Staff Name" required>
+                <input type="text" id="staffContact" placeholder="Contact Info (Optional)">
+                <select id="staffRole" required>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Add Staff</button>
+                <p id="staffMessage" class="message"></p>
+            </form>
+            <h3>Existing Staff</h3>
+            <div id="staffList"></div>
+        </div>
+
+        <div id="absencesSection" class="content-section" style="display: none;">
+            <h2>Manage Absences</h2>
+            <h3>Add New Absence</h3>
+            <form id="addAbsenceForm">
+                <label for="absencesStaffSelect">Staff:</label>
+                <select id="absencesStaffSelect" required></select><br>
+                <label for="absenceDate">Date:</label>
+                <input type="date" id="absenceDate" required><br>
+                <label for="absenceReason">Reason:</label>
+                <input type="text" id="absenceReason" placeholder="e.g., Sick Leave, Vacation" required><br>
+                <label for="absenceDetails">Details:</label>
+                <textarea id="absenceDetails" placeholder="Optional details"></textarea><br>
+                <label for="absenceHoursImpact">Hours Impact:</label>
+                <input type="number" id="absenceHoursImpact" step="0.5" value="8" required><br>
+                <button type="submit">Record Absence</button>
+                <p id="absenceMessage" class="message"></p>
+            </form>
+            <h3>Absence Records (For Reporting)</h3>
+            <p>Use the Reports section to view and manage existing absence records.</p>
+        </div>
+
+
+        <div id="reportsSection" class="content-section" style="display: none;">
+            <h2>Reports</h2>
+
+            <h3>Worked Hours Report</h3>
+            <form id="workedHoursReportForm">
+                <label for="reportStaffSelect">Staff (Optional):</label>
+                <select id="reportStaffSelect"></select><br>
+                <label for="reportStartDate">Start Date:</label>
+                <input type="date" id="reportStartDate" required><br>
+                <label for="reportEndDate">End Date:</label>
+                <input type="date" id="reportEndDate" required><br>
+                <button type="submit" id="generateWorkedHoursReportBtn">Generate Report</button>
+                <button type="button" id="downloadWorkedHoursCsvBtn" style="display: none;">Download CSV</button>
+            </form>
+            <p id="workedHoursReportMessage" class="message"></p>
+            <h4>Summary:</h4>
+            <div id="workedHoursSummary"></div>
+            <h4>Detailed Records:</h4>
+            <div id="workedHoursReportResults"></div>
+
+            <hr>
+
+            <h3>Absence Report</h3>
+            <form id="absenceReportForm">
+                <label for="absenceReportStaffSelect">Staff (Optional):</label>
+                <select id="absenceReportStaffSelect"></select><br>
+                <label for="absenceReportStartDate">Start Date:</label>
+                <input type="date" id="absenceReportStartDate" required><br>
+                <label for="absenceReportEndDate">End Date:</label>
+                <input type="date" id="absenceReportEndDate" required><br>
+                <button type="submit" id="generateAbsenceReportBtn">Generate Report</button>
+                <button type="button" id="downloadAbsenceCsvBtn" style="display: none;">Download CSV</button>
+            </form>
+            <p id="absenceReportMessage" class="message"></p>
+            <h4>Summary by Reason:</h4>
+            <div id="absenceReasonSummary"></div>
+            <h4>Summary by Staff:</h4>
+            <div id="absenceStaffSummary"></div>
+            <h4>Detailed Records:</h4>
+            <div id="absenceReportResults"></div>
+        </div>
+
+        <div id="userManagementSection" class="content-section" style="display: none;">
+            <h2>User Management</h2>
+            <button id="addUserBtn">Add New User</button>
+            <p id="userMessage" class="message"></p>
+            <h3>Existing Users</h3>
+            <div id="userList"></div>
+        </div>
+
+    </section>
+
+    <div id="manualAttendanceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal-button">&times;</span>
+            <h2>Add Manual Attendance</h2>
+            <form id="manualAttendanceForm">
+                <label for="manualStaffSelect">Staff:</label>
+                <select id="manualStaffSelect" required></select><br>
+                <label for="manualTimeIn">Time In:</label>
+                <input type="datetime-local" id="manualTimeIn" required><br>
+                <label for="manualTimeOut">Time Out:</label>
+                <input type="datetime-local" id="manualTimeOut" required><br>
+                <button type="submit">Add Entry</button>
+                <p id="manualAttendanceMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="editStaffModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal-button">&times;</span>
+            <h2>Edit Staff Member</h2>
+            <form id="editStaffForm">
+                <input type="hidden" id="editStaffId">
+                <label for="editStaffName">Name:</label>
+                <input type="text" id="editStaffName" required><br>
+                <label for="editStaffContact">Contact:</label>
+                <input type="text" id="editStaffContact"><br>
+                <label for="editStaffRole">Role:</label>
+                <select id="editStaffRole" required>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select><br>
+                <button type="submit">Save Changes</button>
+                <p id="editStaffMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="addUserModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal-button">&times;</span>
+            <h2>Add New User</h2>
+            <form id="addUserForm">
+                <label for="addUsername">Username:</label>
+                <input type="text" id="addUsername" required><br>
+                <label for="addPassword">Password:</label>
+                <input type="password" id="addPassword" required><br>
+                <label for="addUserRole">Role:</label>
+                <select id="addUserRole" required>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select><br>
+                <button type="submit">Create User</button>
+                <p id="addUserMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="editUserModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal-button">&times;</span>
+            <h2>Edit User Account</h2>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <label for="editUsername">Username:</label>
+                <input type="text" id="editUsername" required><br>
+                <label for="editPassword">New Password (leave blank to keep current):</label>
+                <input type="password" id="editPassword"><br>
+                <label for="editUserRole">Role:</label>
+                <select id="editUserRole" required>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select><br>
+                <button type="submit">Save Changes</button>
+                <p id="editUserMessage" class="message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="updateStatus" class="update-status" style="display: none;">
+        Checking for updates...
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
