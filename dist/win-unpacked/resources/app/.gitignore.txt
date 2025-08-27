@@ -1,0 +1,26 @@
+# Node.js dependencies
+node_modules/
+
+# Electron build output
+dist/
+.electron-builder/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+logs/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# node_modules/
+dist/
+.electron-builder/
+.env
+
+# Any other large or temporary files you don't want in Git
+# For example, if you have a folder named 'large-assets' that's not part of the build
+# large-assets/

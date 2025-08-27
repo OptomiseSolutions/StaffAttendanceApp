@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Kiosk</title>
-    <link rel="stylesheet" href="style.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self';">
+    <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
     <header>
@@ -14,12 +15,24 @@
     <main>
         <section class="kiosk-section">
             <h2>Check In/Out</h2>
-            <input type="text" id="staffIdInput" placeholder="Enter Staff ID" required>
-            <button id="checkInBtn">Check In</button>
-            <button id="checkOutBtn">Check Out</button>
+            <form id="kioskForm">
+                <input type="text" id="kioskStaffId" placeholder="Enter Staff ID" required>
+                <div>
+                    <label>
+                        <input type="radio" name="kioskAction" value="checkin" checked>
+                        Check In
+                    </label>
+                    <label>
+                        <input type="radio" name="kioskAction" value="checkout">
+                        Check Out
+                    </label>
+                </div>
+                <button type="submit">Submit</button>
+            </form>
             <p id="kioskMessage"></p>
         </section>
     </main>
 
-    <script src="kiosk_script.js"></script> </body>
+    <script src="kiosk_script.js"></script>
+</body>
 </html>

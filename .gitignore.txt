@@ -1,0 +1,36 @@
+# Node.js dependencies
+node_modules/
+
+# Electron build output
+dist/
+.electron-builder/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# Installer and binaries
+*.exe
+*.dmg
+*.msi
+
+# Temporary/backup files
+*.bak
+*.tmp
+*.temp
+
+# Uncomment and edit if you have custom large assets
+# large-assets/
